@@ -108,7 +108,7 @@ const Gallery = ({ project }: { project: Project }) => {
                 className="group block w-full cursor-zoom-in overflow-hidden rounded-3xl bg-cream text-left shadow-soft"
               >
                 <span className="block aspect-[16/9] overflow-hidden">
-                  <img src={item.src} alt={item.alt} loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />
+                  <img src={item.src} alt={item.alt} loading="lazy" decoding="async" className={`h-full w-full transition duration-500 group-hover:scale-105 ${item.fit === "contain" ? "bg-black object-contain p-3" : "object-cover object-top"}`} />
                 </span>
                 <span className="block px-5 py-4 text-sm font-bold">
                   {String(index + 1).padStart(2, "0")} · {item.caption}

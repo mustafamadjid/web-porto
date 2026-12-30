@@ -6,7 +6,8 @@ const ProjectCover = ({ project, className = "" }: { project: Project; className
   const image = project.images[0];
 
   if (image) {
-    return <img src={image.src} alt={image.alt} loading="lazy" decoding="async" className={`h-full w-full object-cover object-top ${className}`} />;
+    const fit = image.fit === "contain" ? "bg-black object-contain p-3" : "object-cover object-top";
+    return <img src={image.src} alt={image.alt} loading="lazy" decoding="async" className={`h-full w-full ${fit} ${className}`} />;
   }
 
   return (

@@ -5,6 +5,9 @@ import weeklyMeetingDashboard2 from "../assets/images/linkedin-projects/weekly-m
 import employeeKpiPerformance0 from "../assets/images/linkedin-projects/employee-kpi-performance/04.jpg";
 import employeeKpiPerformance1 from "../assets/images/linkedin-projects/employee-kpi-performance/01.jpg";
 import employeeKpiPerformance2 from "../assets/images/linkedin-projects/employee-kpi-performance/02.jpg";
+import chatkoraAiAssistant0 from "../assets/images/linkedin-projects/chatkora-ai-assistant/3.png";
+import chatkoraAiAssistant1 from "../assets/images/linkedin-projects/chatkora-ai-assistant/1.png";
+import chatkoraAiAssistant2 from "../assets/images/linkedin-projects/chatkora-ai-assistant/2.png";
 import hissaFinancialDataEngine0 from "../assets/images/linkedin-projects/hissa-financial-data-engine/01.jpg";
 import hissaFinancialDataEngine1 from "../assets/images/linkedin-projects/hissa-financial-data-engine/02.jpg";
 import hissaFinancialDataEngine2 from "../assets/images/linkedin-projects/hissa-financial-data-engine/03.jpg";
@@ -40,7 +43,7 @@ import adventureOfGozyCat1 from "../assets/images/linkedin-projects/adventure-of
 
 // Explicit imports on purpose: the exam originals 01.jpg and 04.jpg contain student data
 // and must never reach the build.
-export const projectImages: Record<string, { src: string; caption: string }[]> = {
+export const projectImages: Record<string, { src: string; caption: string; fit?: "contain" }[]> = {
   "whops-operations-platform": [
     { src: whopsOperationsPlatform0, caption: "Menu sales ranking" },
   ],
@@ -53,6 +56,11 @@ export const projectImages: Record<string, { src: string; caption: string }[]> =
     { src: employeeKpiPerformance0, caption: "Indicator weights by division" },
     { src: employeeKpiPerformance1, caption: "Purchasing performance score" },
     { src: employeeKpiPerformance2, caption: "Indicator drill-down" },
+  ],
+  "chatkora-ai-assistant": [
+    { src: chatkoraAiAssistant0, caption: "ChatKora logo", fit: "contain" },
+    { src: chatkoraAiAssistant1, caption: "Recipe lookup in chat" },
+    { src: chatkoraAiAssistant2, caption: "New chat screen" },
   ],
   "hissa-financial-data-engine": [
     { src: hissaFinancialDataEngine0, caption: "Filings and pipeline" },

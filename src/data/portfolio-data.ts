@@ -157,6 +157,7 @@ export type Project = {
     src: string;
     alt: string;
     caption: string;
+    fit?: "contain";
   }[];
   responsibilities: string[];
   features: string[];

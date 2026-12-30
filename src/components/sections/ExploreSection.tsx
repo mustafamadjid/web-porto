@@ -92,7 +92,7 @@ const StationPanel = ({
           aria-live="polite"
         >
           {cover ? (
-            <img src={cover.src} alt={cover.alt} className="mb-4 aspect-[16/9] w-full rounded-2xl object-cover" decoding="async" />
+            <img src={cover.src} alt={cover.alt} className={`mb-4 aspect-[16/9] w-full rounded-2xl ${cover.fit === "contain" ? "bg-black object-contain p-3" : "object-cover"}`} decoding="async" />
           ) : null}
           <h3 className="text-2xl font-extrabold leading-tight">{project.name}</h3>
           <p className="mt-1 text-xs font-bold text-muted">
