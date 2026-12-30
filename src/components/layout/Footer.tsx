@@ -1,34 +1,22 @@
 import { navItems, personalInfo } from "../../data/portfolio-data";
-import SocialIcons from "../ui/SocialIcons";
 
-const Footer = () => {
-  return (
-    <footer className="bg-neutral-950 px-5 py-10 text-white sm:px-8">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-center md:justify-between">
-        <div>
-          <a href="/#home" className="flex items-center gap-3 font-extrabold">
-            <span className="grid size-10 place-items-center bg-white text-neutral-950">
-              M
-            </span>
-            <span>{personalInfo.shortName}</span>
-          </a>
-          <p className="mt-4 text-sm text-neutral-400">
-            Athaullah Mustafa Madjid — Backend Software Engineer
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-neutral-300">
-          {navItems.map((item) => (
-            <a key={item.href} href={item.href} className="transition-colors duration-200 hover:text-white">
+const Footer = () => (
+  <footer className="border-t border-ink/10 py-10">
+    <div className="shell flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <p className="text-sm font-semibold text-muted">
+        {personalInfo.name} · {personalInfo.role}
+      </p>
+      <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold">
+        {navItems.map((item) => (
+          <li key={item.href}>
+            <a href={item.href} className="underline-offset-4 hover:underline">
               {item.label}
             </a>
-          ))}
-        </div>
-        <div className="footer-social">
-          <SocialIcons />
-        </div>
-      </div>
-    </footer>
-  );
-};
+          </li>
+        ))}
+      </ul>
+    </div>
+  </footer>
+);
 
 export default Footer;

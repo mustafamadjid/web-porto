@@ -4,17 +4,26 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sora: ["Sora", "sans-serif"],
+        display: ['"Bricolage Grotesque"', "system-ui", "sans-serif"],
+        sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
       },
       colors: {
-        primary: "#000000",
-        secondary: "#FFFFFF",
+        paper: "#ECE6DD",
+        cream: "#F6F2EC",
+        sand: "#DDD3C3",
+        ink: "#2F3035",
+        muted: "#585960",
+        sage: "#A9BAA2",
+        clay: "#D2A38F",
+        sky: "#A4B6C6",
+        wheat: "#DBC48D",
+        mauve: "#BEA9B8",
+        night: "#383A41",
+        rust: "#85503D",
       },
       boxShadow: {
-        "offset-sm": "8px 8px 0 #111111",
-        "offset-md": "10px 10px 0 #111111",
-        "offset-lg": "12px 12px 0 #111111",
-        "offset-light": "10px 10px 0 #d4d4d4",
+        soft: "0 18px 40px -22px rgba(47, 48, 53, 0.35)",
+        lift: "0 30px 60px -28px rgba(47, 48, 53, 0.45)",
       },
     },
   },

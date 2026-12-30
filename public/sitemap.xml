@@ -1,23 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://YOUR_DOMAIN_HERE/</loc>
-    <priority>1.0</priority>
+    <loc>https://mustafamadjid.web.id/</loc>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN_HERE/projects/web-based-examination-system</loc>
-    <priority>0.9</priority>
+    <loc>https://mustafamadjid.web.id/projects/whops-operations-platform</loc>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN_HERE/projects/hissa-learning-platform</loc>
-    <priority>0.9</priority>
+    <loc>https://mustafamadjid.web.id/projects/weekly-meeting-dashboard</loc>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN_HERE/projects/itera-ppid-system</loc>
-    <priority>0.8</priority>
+    <loc>https://mustafamadjid.web.id/projects/employee-kpi-performance</loc>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN_HERE/projects/green-education-information-system</loc>
-    <priority>0.8</priority>
+    <loc>https://mustafamadjid.web.id/projects/sales-quotation-cost-estimation</loc>
+  </url>
+  <url>
+    <loc>https://mustafamadjid.web.id/projects/menu-engineering-analytics</loc>
+  </url>
+  <url>
+    <loc>https://mustafamadjid.web.id/projects/location-based-break-attendance</loc>
+  </url>
+  <url>
+    <loc>https://mustafamadjid.web.id/projects/thermal-label-printing</loc>
+  </url>
+  <url>
+    <loc>https://mustafamadjid.web.id/projects/chatkora-ai-assistant</loc>
+  </url>
+  <url>
+    <loc>https://mustafamadjid.web.id/projects/image-storage-migration</loc>
+  </url>
+  <url>
+    <loc>https://mustafamadjid.web.id/projects/infrastructure-secrets-management</loc>
+  </url>
+  <url>
+    <loc>https://mustafamadjid.web.id/projects/application-monitoring</loc>
+  </url>
+  <url>
+    <loc>https://mustafamadjid.web.id/projects/web-based-examination-system</loc>
+  </url>
+  <url>
+    <loc>https://mustafamadjid.web.id/projects/itera-ppid-system</loc>
+  </url>
+  <url>
+    <loc>https://mustafamadjid.web.id/projects/green-education-information-system</loc>
+  </url>
+  <url>
+    <loc>https://mustafamadjid.web.id/projects/hissa-stock-analysis-dashboard</loc>
+  </url>
+  <url>
+    <loc>https://mustafamadjid.web.id/projects/hissa-academy-learning-platform</loc>
+  </url>
+  <url>
+    <loc>https://mustafamadjid.web.id/projects/hissa-financial-data-engine</loc>
+  </url>
+  <url>
+    <loc>https://mustafamadjid.web.id/projects/tokoijo-ecommerce</loc>
+  </url>
+  <url>
+    <loc>https://mustafamadjid.web.id/projects/adventure-of-gozy-cat</loc>
   </url>
 </urlset>

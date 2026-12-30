@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Screenshots with student personal data; only the -redacted copies are used
+src/assets/images/linkedin-projects/web-based-examination-system/01.jpg
+src/assets/images/linkedin-projects/web-based-examination-system/04.jpg

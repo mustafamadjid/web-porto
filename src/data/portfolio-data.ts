@@ -1,80 +1,45 @@
-import cssIcon from "../assets/icons/css.svg";
-import ecoImageOne from "../assets/images/project/ecobanjar/eco-1.png";
-import ecoImageTwo from "../assets/images/project/ecobanjar/eco-2.png";
-import ecoImageThree from "../assets/images/project/ecobanjar/eco-3.png";
-import examImageOne from "../assets/images/project/exam/exam-1.png";
-import examImageTwo from "../assets/images/project/exam/exam-2.png";
-import examImageThree from "../assets/images/project/exam/exam-3.png";
-import fdeImageOne from "../assets/images/project/financial-data-engine/fde-1.png";
-import fdeImageTwo from "../assets/images/project/financial-data-engine/fde-2.png";
-import fdeImageThree from "../assets/images/project/financial-data-engine/fde-3.png";
-import fdeImageFour from "../assets/images/project/financial-data-engine/fde-4.png";
-import learningPlatformImageOne from "../assets/images/project/learning-platform/lp-1.jpg";
-import learningPlatformImageTwo from "../assets/images/project/learning-platform/lp-2.jpg";
-import learningPlatformImageThree from "../assets/images/project/learning-platform/lp-3.jpg";
-import learningPlatformImageFour from "../assets/images/project/learning-platform/lp-4.jpg";
+import { projectImages } from "./project-images";
 import ppidImageOne from "../assets/images/project/ppid/ppid-1.png";
 import ppidImageTwo from "../assets/images/project/ppid/ppid-2.png";
-import stockDashboardImageOne from "../assets/images/project/stock-dashboard/sa-1.jpg";
-import stockDashboardImageTwo from "../assets/images/project/stock-dashboard/sa-2.jpg";
-import stockDashboardImageThree from "../assets/images/project/stock-dashboard/sa-3.jpg";
+
+const imagesFor = (slug: string) =>
+  (projectImages[slug] ?? []).map((image) => ({ ...image, alt: `${image.caption} screenshot` }));
 
 export const personalInfo = {
   name: "Athaullah Mustafa Madjid",
   shortName: "Mustafa Madjid",
-  role: "Backend-focused Software Engineer",
+  role: "Junior Software Engineer",
+  focus: ["Go", "TypeScript", "PostgreSQL", "LLM Integration"],
+  currentCompany: "WaHaHa Group",
   location: "Lampung, Indonesia",
   email: "madjidmustafa@gmail.com",
   resumeUrl: "/Athaullah-Mustafa-Madjid-Software-Engineer-CV.pdf",
   githubUrl: "https://github.com/mustafamadjid",
   linkedinUrl:
     "https://www.linkedin.com/in/athaullah-mustafa-madjid-60a330245/",
-  heroHeadline: "Backend-focused Software Engineer",
   heroCopy:
-    "I build RESTful APIs, relational database systems, and maintainable web applications using Go, Laravel, Express.js, PostgreSQL, and Docker.",
-  heroProof:
-    "Experience delivering educational and public-sector systems from requirements analysis and database design to deployment and performance validation.",
+    "I build restaurant operations software at WaHaHa Group: backend services, PostgreSQL schemas, dashboards in Next.js and TypeScript, and language-model features for recipe costing.",
   about:
-    "I am an Informatics Engineering graduate from Institut Teknologi Sumatera with hands-on experience developing backend and web-based systems for education and public-sector use cases. My work focuses on RESTful API design, relational database modeling, maintainable application architecture, and Docker-based deployment.\n\nI prefer clear separation of concerns, explicit API contracts, normalized data models, and engineering decisions that can be explained and tested. I have worked with Go, Laravel, Express.js, PostgreSQL, MySQL, Vue.js, and React.js across internships, academic projects, and team-based development.\n\nI am currently expanding my skills in CI/CD, infrastructure automation, observability, and container orchestration.",
+    "I develop backend services, design PostgreSQL schemas, and build dashboards with Next.js and TypeScript. My work includes integrating language models into recipe costing, processing financial filings with Laravel and Python, and building concurrent exam workflows in Go.",
+  principles:
+    "I prefer clear separation of concerns, explicit API contracts, normalized data models, and engineering decisions that can be explained and tested.",
 };
 
 export const navItems = [
   { label: "Home", href: "/#home" },
+  { label: "Explore", href: "/#explore" },
   { label: "Projects", href: "/#projects" },
   { label: "Experience", href: "/#experience" },
   { label: "Skills", href: "/#skills" },
-  { label: "Education", href: "/#education" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
 ];
 
-export const trustIndicators = [
-  { value: "3+", label: "Delivered web systems" },
-  { value: "2×", label: "Backend & fullstack internship" },
-  { value: "8", label: "Team members led" },
-  { value: "60+", label: "Students mentored" },
-  { value: "Docker", label: "VPS deployment experience" },
-];
-
-export type Skill = {
-  name: string;
-  icon: string;
-};
-
-export const skills: Skill[] = [
-  { name: "Golang", icon: "https://cdn.simpleicons.org/go/111111" },
-  { name: "JavaScript", icon: "https://cdn.simpleicons.org/javascript/111111" },
-  { name: "Express.js", icon: "https://cdn.simpleicons.org/express/111111" },
-  { name: "React.js", icon: "https://cdn.simpleicons.org/react/111111" },
-  { name: "Laravel", icon: "https://cdn.simpleicons.org/laravel/111111" },
-  { name: "PostgreSQL", icon: "https://cdn.simpleicons.org/postgresql/111111" },
-  { name: "MySQL", icon: "https://cdn.simpleicons.org/mysql/111111" },
-  { name: "Docker", icon: "https://cdn.simpleicons.org/docker/111111" },
-  { name: "Linux", icon: "https://cdn.simpleicons.org/linux/111111" },
-  { name: "Git", icon: "https://cdn.simpleicons.org/git/111111" },
-  { name: "GitHub", icon: "https://cdn.simpleicons.org/github/111111" },
-  { name: "HTML5", icon: "https://cdn.simpleicons.org/html5/111111" },
-  { name: "CSS3", icon: cssIcon },
+export const highlights = [
+  { value: "<100 ms", label: "WHOPS initial home page render, down from 3.89 s" },
+  { value: "40+", label: "performance metrics across 7 divisions in one dashboard" },
+  { value: "100 VUs", label: "exam platform load test with no failed requests" },
+  { value: "60+", label: "students guided through PostgreSQL labs" },
 ];
 
 export type SkillCategory = {
@@ -84,126 +49,100 @@ export type SkillCategory = {
 
 export const skillCategories: SkillCategory[] = [
   {
-    title: "Core",
-    items: ["Go", "Laravel", "PostgreSQL", "MySQL", "Docker"],
+    title: "Backend",
+    items: ["Go", "PHP", "Laravel", "Python", "Node.js", "Express.js", "REST APIs", "OpenAPI", "LLM integration"],
   },
   {
-    title: "Working Experience",
-    items: ["Express.js", "Vue.js", "React.js", "RESTful API Design", "RBAC"],
+    title: "Frontend",
+    items: ["TypeScript", "JavaScript", "React", "Next.js", "Vue.js", "Apache ECharts"],
   },
   {
-    title: "Familiar",
-    items: ["CI/CD Fundamentals", "Cloud Services", "Observability"],
+    title: "Data & Storage",
+    items: ["PostgreSQL", "MySQL", "Redis", "SQL", "RustFS", "S3-compatible object storage"],
+  },
+  {
+    title: "Testing",
+    items: ["Playwright", "Pest", "Vitest", "k6", "Unit testing", "API testing", "Load testing"],
+  },
+  {
+    title: "DevOps",
+    items: ["Docker", "Linux", "Git", "Traefik", "Prometheus", "Grafana", "Infisical"],
   },
 ];
 
-export const engineeringPractices = [
-  "Modular Architecture",
-  "Repository Pattern",
-  "Unit Testing",
-  "API Documentation",
-  "Database Migration",
-  "Code Review",
-  "Performance Testing",
-  "Container-based Deployment",
+export const training = [
+  { name: "AWS re/Start Graduate", issuer: "Amazon Web Services", date: "December 2026" },
 ];
 
 export type Experience = {
   position: string;
   organization: string;
   period: string;
-  context: string;
   keyContributions: string[];
-  category: "engineering" | "supporting";
-  relatedProject?: string;
 };
 
 export const experiences: Experience[] = [
   {
-    position: "Fullstack Engineer Intern",
-    category: "engineering",
-    organization: "HISSA Syariah Saham Indonesia",
-    period: "Jun 2026 – Sep 2026",
-    context:
-      "A learning platform and stock screening dashboard for sharia stock investing, built by a five-person cross-functional team.",
+    position: "Junior Fullstack Developer (Contract)",
+    organization: "WaHaHa Group",
+    period: "Nov 2026 – Present",
     keyContributions: [
-      "Built the HISSA Academy learning platform as the sole fullstack engineer using Laravel, MySQL, and Docker.",
-      "Developed statistical charting for stock screening from scraped data provided by the data analyst team.",
-      "Implemented Google OAuth, Laravel Sanctum session authentication, and role-based access control.",
-      "Deployed the application using Docker on a Linux VPS.",
+      "Work with restaurant teams to translate purchasing, sales, and staffing policies into database models, APIs, and dashboards.",
+      "Build internal tools for multi-outlet operations and maintain containerized services, monitoring, and private network connectivity.",
     ],
   },
   {
-    position: "Backend Developer Intern",
-    category: "engineering",
-    organization: "Public Relations Office of ITERA",
-    period: "Jul 2025 – Aug 2025",
-    context:
-      "Replaced a legacy WordPress-based public information system with a maintainable Laravel and MySQL backend.",
+    position: "Fullstack Engineer Intern",
+    organization: "PT HISSA Syariah Saham Indonesia",
+    period: "Jun 2026 – Sep 2026",
     keyContributions: [
-      "Developed backend features for the ITERA PPID information system using Laravel and MySQL.",
-      "Structured database tables and relationships for public information request workflows.",
-      "Deployed the system using Docker and Docker Compose on an Ubuntu VPS.",
-      "Collaborated with office stakeholders to align features with daily operational needs.",
+      "Built Laravel APIs and Vue.js interfaces for online learning, stock analysis, and financial reporting.",
+      "Designed normalized PostgreSQL schemas and documented REST APIs for a three-tier application architecture.",
     ],
   },
   {
     position: "Database Practicum Assistant",
-    category: "supporting",
     organization: "Institut Teknologi Sumatera",
-    period: "Feb 2026",
-    context: "Supported 60+ students in database course practicum sessions.",
+    period: "Feb 2026 – Jun 2026",
     keyContributions: [
-      "Assisted students in understanding relational database concepts, SQL, and schema design.",
-      "Supported practicum sessions and helped troubleshoot implementation exercises.",
+      "Guided 60+ students through eight PostgreSQL labs on joins, constraints, and normalization. Reviewed schemas and debugged queries.",
     ],
   },
   {
-    position: "Lecturer Assistant — Selected Topics",
-    category: "supporting",
-    organization: "Institut Teknologi Sumatera",
-    period: "Sep 2025 – Nov 2025",
-    context: "Supported a selected informatics topics course for undergraduate students.",
+    position: "Backend Developer Intern",
+    organization: "Public Relations Office of ITERA",
+    period: "Jun 2025 – Aug 2025",
     keyContributions: [
-      "Supported lecture delivery and guided students through technical problem solving.",
-      "Reviewed assignments and provided structured feedback.",
-    ],
-  },
-  {
-    position: "Course Assistant (Intro to CS & Software)",
-    category: "supporting",
-    organization: "Institut Teknologi Sumatera",
-    period: "Feb 2024 – May 2024",
-    context: "Supported first-year students in programming fundamentals coursework.",
-    keyContributions: [
-      "Helped students learn programming fundamentals and software concepts.",
-      "Facilitated classroom support, discussions, and assignment feedback.",
-    ],
-  },
-  {
-    position: "Education Mentor & PR Staff",
-    category: "supporting",
-    organization: "HMIF Mengabdi",
-    period: "Nov 2024",
-    context:
-      "Community-focused education initiative by the Informatics Engineering student association.",
-    keyContributions: [
-      "Mentored education-focused community activities and supported public communication.",
+      "Replaced manual publishing workflows with a Laravel and MySQL admin panel for public information and institutional documents.",
     ],
   },
 ];
 
+export const otherRoles = [
+  { position: "Lecturer Assistant, Selected Topics", organization: "Institut Teknologi Sumatera", period: "Sep 2025 – Nov 2025" },
+  { position: "Education Mentor & PR Staff", organization: "HMIF Mengabdi", period: "Nov 2024" },
+  { position: "Course Assistant, Intro to CS & Software", organization: "Institut Teknologi Sumatera", period: "Feb 2024 – May 2024" },
+];
+
+export type Org = "wahaha" | "hissa" | "campus";
+
+export const orgLabels: Record<Org, string> = {
+  wahaha: "WaHaHa Group",
+  hissa: "HISSA",
+  campus: "Campus",
+};
+
 export type Project = {
   slug: string;
   name: string;
-  period: string;
-  year: string;
+  org: Org;
+  period?: string;
   role: string;
   type: string;
-  status: string;
-  problem: string;
+  status?: string;
+  problem?: string;
   description: string;
-  result: string;
+  result?: string;
   overview: string[];
   stack: string[];
   images: {
@@ -239,70 +178,506 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "whops-operations-platform",
+    name: "WHOPS - Enterprise Operations Management Platform",
+    org: "wahaha",
+    role: "Junior Fullstack Developer",
+    type: "Enterprise operations management",
+    description: "An operations management platform connecting reservations, recipes, and procurement across restaurant outlets.",
+    result: "Reduced initial home page rendering from 3.89 seconds to under 100 ms. Data requests continued after the first render.",
+    stack: ["Next.js","React","TypeScript"],
+    images: imagesFor("whops-operations-platform"),
+    overview: [],
+    responsibilities: [
+      "Used React Suspense to display the home page while slower requests continued in the background.",
+      "Improved synchronization between reservations, recipes, and procurement across restaurant outlets.",
+      "Adapted the interface for mobile users and built operational dashboards in Next.js and TypeScript.",
+    ],
+    features: [
+      "Reservation, recipe, and procurement data shared across outlet workflows.",
+      "Operational dashboards and menu performance reports.",
+      "Progressive rendering and mobile layouts for restaurant staff.",
+    ],
+    results: [
+      "Reduced initial home page rendering from 3.89 seconds to under 100 ms. Data requests continued after the first render.",
+      "Staff can open the interface while data loads and review operational and menu performance in the same application.",
+    ],
+    featured: true,
+    featuredOrder: 1,
+  },
+  {
+    slug: "weekly-meeting-dashboard",
+    name: "Weekly Meeting Dashboard",
+    org: "wahaha",
+    role: "Junior Fullstack Developer",
+    type: "Internal analytics",
+    description: "A single dashboard that replaced separate Notion reports for weekly company meetings.",
+    result: "Replaced fragmented Notion reports with one weekly view of 40+ metrics across 7 divisions.",
+    stack: ["PostgreSQL","Playwright"],
+    images: imagesFor("weekly-meeting-dashboard"),
+    overview: [],
+    responsibilities: [
+      "Replaced separate Notion reports with a single dashboard tracking 40+ performance metrics across 7 divisions.",
+      "Used PostgreSQL materialized views for historical comparisons and isolated query failures so other dashboard cards stayed available.",
+      "Enforced access to detailed metrics using HR records. Wrote unit tests for business rules and Playwright tests for permissions.",
+      "Separated business rules from database queries and loaded supporting records only when a user opened a metric.",
+    ],
+    features: [
+      "Three-period trend comparisons, status indicators, and priority sorting.",
+      "Server-side permissions based on HR records, including checks on drill-down requests.",
+      "Separate queries for each division and independent error handling for each dashboard card.",
+      "Historical summaries backed by PostgreSQL materialized views.",
+    ],
+    results: [
+      "Replaced fragmented Notion reports with one weekly view of 40+ metrics across 7 divisions.",
+      "Managers can investigate a missed target from its summary card without loading every underlying record.",
+      "A failed query affects its own card while unrelated metrics remain visible.",
+    ],
+    featured: true,
+    featuredOrder: 3,
+  },
+  {
+    slug: "employee-kpi-performance",
+    name: "Employee KPI & Performance Management",
+    org: "wahaha",
+    role: "Junior Fullstack Developer",
+    type: "Performance management",
+    description: "Department-specific targets and weighted scores built from operations, purchasing, finance, and customer satisfaction data.",
+    result: "Managers can compare actual performance with departmental targets and see how each metric contributes to the weighted score.",
+    stack: ["Dashboards","Weighted scoring"],
+    images: imagesFor("employee-kpi-performance"),
+    overview: [],
+    responsibilities: [
+      "Implemented department-specific targets and weighted scores using operations, purchasing, finance, and customer satisfaction data.",
+      "Built dashboards for comparing employee and department performance and exploring individual engagement survey metrics.",
+      "Implemented target attainment calculations for each department and linked survey summaries to detailed responses.",
+    ],
+    features: [
+      "Department-specific KPI weights and targets.",
+      "Combined operational, purchasing, financial, and customer satisfaction indicators.",
+      "Interactive employee survey breakdowns.",
+    ],
+    results: [
+      "Managers can compare actual performance with departmental targets and see how each metric contributes to the weighted score.",
+      "Survey summaries lead directly to the underlying engagement metrics for follow-up.",
+    ],
+  },
+  {
+    slug: "sales-quotation-cost-estimation",
+    name: "Sales Quotation & Cost Estimation",
+    org: "wahaha",
+    role: "Junior Fullstack Developer",
+    type: "Catering and event pricing",
+    description: "Pricing for catering and event bookings from the menu catalogs of 4 outlets.",
+    result: "Brought menu catalogs from 4 outlets into one WHOPS quotation workflow.",
+    stack: ["COGS calculation","CRM","Notion"],
+    images: imagesFor("sales-quotation-cost-estimation"),
+    overview: [],
+    responsibilities: [
+      "Combined menu catalogs from 4 outlets to price catering and event bookings by guest count, serving preferences, and menu selection.",
+      "Calculated cost of goods sold from recipes and ingredient prices, with configurable fees, service charges, and taxes.",
+      "Connected quotes to customer relationship management (CRM) records and booking invoices in Notion.",
+    ],
+    features: [
+      "Guest counts, serving preferences, and menu selections for events and catering.",
+      "Recipe-level cost of goods sold based on ingredient prices.",
+      "Configurable fees, tax rates, and service charges.",
+      "CRM records linked to Notion booking invoices.",
+    ],
+    results: [
+      "Brought menu catalogs from 4 outlets into one WHOPS quotation workflow.",
+      "Sales staff can adjust an event order, recalculate costs and charges, and carry the quote into the booking process.",
+    ],
+  },
+  {
+    slug: "menu-engineering-analytics",
+    name: "Menu Engineering & Sales Analytics",
+    org: "wahaha",
+    role: "Junior Fullstack Developer",
+    type: "Sales analytics",
+    description: "Sales views and contribution matrices that let managers compare menu performance across outlets.",
+    result: "Managers can distinguish a popular dish from its most frequently ordered preparation method.",
+    stack: ["PostgreSQL"],
+    images: imagesFor("menu-engineering-analytics"),
+    overview: [],
+    responsibilities: [
+      "Created PostgreSQL views to calculate sales volumes and rank menu items by quantity sold.",
+      "Built contribution matrices and cross-outlet reports so managers could compare menu performance across locations.",
+      "Grouped sales by preparation method to distinguish different versions of the same dish.",
+    ],
+    features: [
+      "Quantity rankings by menu item and preparation method.",
+      "Menu engineering quadrants and contribution matrices.",
+      "Sales comparisons across restaurant outlets.",
+    ],
+    results: [
+      "Managers can distinguish a popular dish from its most frequently ordered preparation method.",
+      "Outlet teams can compare sales rankings with each item's contribution when reviewing the menu.",
+    ],
+  },
+  {
+    slug: "location-based-break-attendance",
+    name: "Location-Based Employee Break Attendance",
+    org: "wahaha",
+    role: "Junior Fullstack Developer",
+    type: "Workforce tool",
+    description: "GPS-validated break attendance with configurable rules for each outlet.",
+    result: "Each outlet can apply its own break policy within WHOPS.",
+    stack: ["GPS validation","Automation"],
+    images: imagesFor("location-based-break-attendance"),
+    overview: [],
+    responsibilities: [
+      "Implemented GPS checks against the location restrictions configured for each restaurant.",
+      "Applied outlet-specific break durations and automated reminders and session closure.",
+      "Built approval workflows for exceptions and reporting views for attendance history.",
+    ],
+    features: [
+      "Configurable GPS restrictions and break durations for each outlet.",
+      "Automated reminders and session end rules.",
+      "Exception approvals, attendance history, and reporting.",
+    ],
+    results: [
+      "Each outlet can apply its own break policy within WHOPS.",
+      "Staff can review exceptions alongside recorded break sessions and follow up through the approval workflow.",
+    ],
+  },
+  {
+    slug: "thermal-label-printing",
+    name: "Network-Based Thermal Label Printing",
+    org: "wahaha",
+    role: "Junior Fullstack Developer",
+    type: "Central kitchen tooling",
+    description: "Printing from the web app to networked thermal printers in the central kitchen, including from mobile devices.",
+    result: "Kitchen staff can print labels from mobile devices through the web application.",
+    stack: ["Local print server","Thermal printers"],
+    images: imagesFor("thermal-label-printing"),
+    overview: [],
+    responsibilities: [
+      "Designed a server-side printing workflow for mobile devices that could not communicate directly with kitchen printers.",
+      "Integrated networked thermal printers with the web application through a local print server.",
+      "Generated label content dynamically for food preparation and production tracking.",
+    ],
+    features: [
+      "Central print job handling on the kitchen network.",
+      "Dynamic labels for preparation and production records.",
+      "Web-based access to networked thermal printers.",
+    ],
+    results: [
+      "Kitchen staff can print labels from mobile devices through the web application.",
+      "The local server handles printer communication, removing the need for each device to support the printer directly.",
+    ],
+  },
+  {
+    slug: "chatkora-ai-assistant",
+    name: "ChatKora - AI Business Assistant",
+    org: "wahaha",
+    role: "Junior Fullstack Developer",
+    type: "LLM integration",
+    description: "A language-model assistant that recommends ingredient substitutions and compares their cost.",
+    result: "Users can compare recipe alternatives using the quantities required for each substitution.",
+    stack: ["LLM integration","FoodLM"],
+    images: imagesFor("chatkora-ai-assistant"),
+    overview: [],
+    responsibilities: [
+      "Integrated FoodLM with the existing language model assistant to recommend ingredient substitutions for recipes.",
+      "Designed structured requests and responses between the assistant and specialized tools for ingredient recommendations.",
+      "Compared substitution costs using historical purchase prices and the quantity of each ingredient needed in the recipe.",
+    ],
+    features: [
+      "FoodLM ingredient recommendations inside the existing assistant.",
+      "Structured messages between the language model and recipe tools.",
+      "Cost comparisons based on purchase history and ingredient usage ratios.",
+    ],
+    results: [
+      "Users can compare recipe alternatives using the quantities required for each substitution.",
+      "The assistant can present cost implications alongside suggestions, accounting for differences in usage as well as unit price.",
+    ],
+  },
+  {
+    slug: "image-storage-migration",
+    name: "Image Storage Migration",
+    org: "wahaha",
+    role: "Junior Fullstack Developer",
+    type: "Storage infrastructure",
+    description: "Moved images out of database BLOBs into self-hosted, S3-compatible object storage.",
+    result: "Moved existing image files out of relational database BLOBs.",
+    stack: ["RustFS","S3-compatible storage"],
+    images: imagesFor("image-storage-migration"),
+    overview: [],
+    responsibilities: [
+      "Designed a storage model that separates image files from relational records.",
+      "Deployed a self-hosted RustFS instance and migrated existing image BLOBs to S3-compatible object storage.",
+      "Refactored upload, retrieval, and storage management code to use the new destination.",
+    ],
+    features: [
+      "Self-hosted S3-compatible storage through RustFS.",
+      "Separate storage for image content and relational data.",
+      "Upload and retrieval paths for migrated and newly added images.",
+    ],
+    results: [
+      "Moved existing image files out of relational database BLOBs.",
+      "The application can store and retrieve images independently of the database that holds business records.",
+    ],
+  },
+  {
+    slug: "infrastructure-secrets-management",
+    name: "Application Infrastructure & Secrets Management",
+    org: "wahaha",
+    role: "Junior Fullstack Developer",
+    type: "DevOps",
+    description: "Central secrets management, reverse proxy routing, and private connectivity for containerized services.",
+    result: "WHOPS and ChatKora now receive production configuration from one secret management service.",
+    stack: ["Infisical","Headscale","Tailscale","Docker"],
+    images: imagesFor("infrastructure-secrets-management"),
+    overview: [],
+    responsibilities: [
+      "Deployed and configured a self-hosted Infisical instance for production secrets.",
+      "Integrated environment variable injection into WHOPS and ChatKora deployments.",
+      "Configured reverse proxy routes for containerized services and maintained private connectivity with Headscale and Tailscale.",
+    ],
+    features: [
+      "Centralized secret storage and environment variable injection.",
+      "Private connectivity through Headscale and Tailscale.",
+      "Reverse proxy routing for containerized applications.",
+    ],
+    results: [
+      "WHOPS and ChatKora now receive production configuration from one secret management service.",
+      "Internal applications can use private network connections while the reverse proxy directs requests to the appropriate containers.",
+    ],
+  },
+  {
+    slug: "application-monitoring",
+    name: "Application Monitoring",
+    org: "wahaha",
+    role: "Junior Fullstack Developer",
+    type: "Observability",
+    description: "Real-time infrastructure monitoring for self-hosted services.",
+    result: "Operators can examine infrastructure health and resource consumption from one dashboard.",
+    stack: ["Prometheus","Grafana"],
+    images: imagesFor("application-monitoring"),
+    overview: [],
+    responsibilities: [
+      "Deployed Prometheus to collect infrastructure and application metrics from self-hosted services.",
+      "Connected Grafana to the Prometheus data source for real-time visualization.",
+      "Built dashboards for checking infrastructure health and investigating resource use.",
+    ],
+    features: [
+      "Centralized time series collection with Prometheus.",
+      "Live Grafana panels for service health and resource utilization.",
+      "Historical resource trends for performance investigations.",
+    ],
+    results: [
+      "Operators can examine infrastructure health and resource consumption from one dashboard.",
+      "The stored metrics provide a baseline for investigating when resource usage changes during a slowdown.",
+    ],
+  },
+  {
+    slug: "hissa-financial-data-engine",
+    name: "HISSA Financial Data Engine",
+    org: "hissa",
+    period: "Jul 2026",
+    role: "Fullstack Engineer",
+    type: "Financial Data Platform",
+    status: "Completed",
+    problem:
+      "Financial filing data needs a traceable and reliable path from XBRL discovery and parsing through validation, normalization, and publication.",
+    description:
+      "An end-to-end financial data processing pipeline for XBRL and iXBRL filings, combining a Laravel backend with a Python Arelle parser and operational review workflows.",
+    result: "Reviewers can trace a published value to the original filing and the rule used to normalize it.",
+    stack: [
+      "Laravel",
+      "PHP",
+      "Python",
+      "Arelle",
+      "Redis",
+      "MySQL",
+      "Vue 3",
+      "TypeScript",
+      "Inertia.js",
+      "JSON Schema",
+      "OpenAPI",
+    ],
+    images: imagesFor("hissa-financial-data-engine"),
+    overview: [
+      "The engine processes XBRL and iXBRL filings from discovery and artifact download to parsing, normalization, validation, and publishing. A Python-based Arelle parser extracts facts, contexts, units, dimensions, and filing metadata for the Laravel backend.",
+      "The system treats data quality and lineage as first-class concerns: raw facts remain immutable, decimal precision and XBRL nil values are preserved, and normalized financial concepts are governed by versioned mapping rules and contracts.",
+    ],
+    responsibilities: [
+      "Built an end-to-end pipeline to discover, download, parse, validate, and publish financial data from XBRL and iXBRL filings.",
+      "Integrated a Python parser using Arelle with Laravel to extract financial facts, reporting contexts, units, and dimensions.",
+      "Split processing into Laravel Queue jobs backed by Redis. Added correlation IDs and idempotent retries for failed stages.",
+      "Mapped source concepts to a common financial model with versioned rules, preserving decimal precision, nil values, and source links.",
+      "Defined versioned JSON Schema and OpenAPI contracts for parser output, raw and normalized facts, mapping rules, validation results, and published data.",
+      "Built operational dashboards for monitoring jobs, reviewing financial data, adjusting mappings, and reprocessing filings.",
+    ],
+    features: [
+      "Publication checks with VERIFIED, REVIEW_REQUIRED, and FAILED states.",
+      "Immutable source facts and links back to the filing.",
+      "Preservation of decimal precision and XBRL nil values.",
+      "Versioned concept mappings and a common financial data model.",
+      "Stage-specific retries, idempotency controls, and correlation IDs.",
+      "Review and reprocessing dashboards.",
+    ],
+    results: [
+      "Reviewers can trace a published value to the original filing and the rule used to normalize it.",
+      "Publication checks block unverified data and separate records requiring review from failed records.",
+      "Operators can retry a failed stage without duplicating completed work.",
+      "Versioned contracts give the Python parser and Laravel backend a common, machine-readable data format.",
+    ],
+    featured: true,
+    featuredOrder: 2,
+    links: [
+      { label: "GitHub", href: "https://github.com/mustafamadjid/financial-data-engine" },
+    ],
+  },
+  {
+    slug: "hissa-stock-analysis-dashboard",
+    name: "HISSA Stock Analysis Dashboard",
+    org: "hissa",
+    period: "Jul 2026",
+    role: "Fullstack Engineer",
+    type: "Internship Project",
+    status: "Completed",
+    problem:
+      "Investors needed a clear way to explore stock accumulation, distribution, net value, and foreign/domestic investor flows across configurable date ranges and stock codes.",
+    description:
+      "A full-stack stock market analytics dashboard built with Laravel, PostgreSQL, Vue 3, and TypeScript for exploring market flows through interactive charts and rankings.",
+    result: "Analysts can compare accumulation and distribution by stock and time period in one dashboard.",
+    stack: [
+      "Laravel",
+      "PostgreSQL",
+      "Vue 3",
+      "TypeScript",
+      "Apache ECharts",
+      "TanStack Vue Query",
+      "Zod",
+    ],
+    images: imagesFor("hissa-stock-analysis-dashboard"),
+    overview: [
+      "The dashboard turns stock-market data into practical views for accumulation, distribution, net value, and foreign/domestic investor flows. Users can narrow the analysis by date range and stock code while comparing ranked and aggregated results.",
+      "The system combines a feature-oriented Laravel backend with a Vue 3 and TypeScript frontend so analytics endpoints, chart mappers, validation, and caching remain reusable across the dashboard.",
+    ],
+    responsibilities: [
+      "Built Laravel and PostgreSQL APIs to filter stocks by date and ticker, rank net values, and aggregate foreign and domestic flows.",
+      "Visualized investor activity in Vue 3 and TypeScript with Apache ECharts heatmaps, scatter plots, rankings, and cumulative flow charts.",
+      "Cached responses with TanStack Vue Query and validated payloads with Zod before mapping data to charts.",
+      "Added request throttling and query timing logs. Tested backend and frontend behavior with Pest, Vitest, and Vue Test Utils.",
+      "Separated repositories, services, controllers, and contracts by feature to keep analysis rules independent of database queries.",
+    ],
+    features: [
+      "Date and ticker filters, configurable parameters, rankings, and pagination.",
+      "Stock heatmaps, foreign-flow scatter plots, and investor dominance ratios.",
+      "Cumulative net value and domestic versus foreign flow charts.",
+      "IP-based throttling, request validation, and query timing logs.",
+    ],
+    results: [
+      "Analysts can compare accumulation and distribution by stock and time period in one dashboard.",
+      "Reusable chart mappings keep investor flow and net value displays consistent across views.",
+      "Request logs let developers distinguish slow database queries from overall API response time.",
+    ],
+    featured: true,
+    featuredOrder: 6,
+    testing: {
+      scenario:
+        "Automated API, frontend component, data-mapping, and TypeScript validation checks for analytics workflows.",
+      environment: "Laravel, Pest, Vue 3, Vitest, Vue Test Utils, and TypeScript.",
+      metrics: [
+        "API parameter validation and throttling behavior covered.",
+        "Frontend chart and response-mapping workflows covered.",
+        "TypeScript type checking used to catch contract mismatches before release.",
+      ],
+    },
+    links: [
+      { label: "GitHub", href: "https://github.com/mustafamadjid/project-hissa-sandbox" },
+    ],
+  },
+  {
+    slug: "hissa-academy-learning-platform",
+    name: "HISSA Academy Learning Platform",
+    org: "hissa",
+    period: "Jun 2026 – Jul 2026",
+    role: "Fullstack Engineer",
+    type: "Internship Project",
+    status: "Completed",
+    problem:
+      "HISSA needed a learning platform for course delivery, learning progress, quizzes, and certificates while its frontend also consumed structured stock-market analytics from backend APIs.",
+    description:
+      "A Laravel and PostgreSQL learning platform with Vue.js and TypeScript interfaces for course management, dashboards, user workflows, certificates, and stock-market data visualization.",
+    result: "Learners can follow progress and take quizzes within the same platform that manages their courses.",
+    stack: ["Laravel", "PostgreSQL", "Vue.js", "TypeScript", "Laravel Sanctum"],
+    images: imagesFor("hissa-academy-learning-platform"),
+    overview: [
+      "HISSA Academy combines learning content and investor workflows in one platform. The system supports authentication, course management, progress tracking, quizzes, certificate verification, dashboards, and stock-market data visualization.",
+      "The backend uses Laravel and PostgreSQL with consistent resource endpoints, validation handling, pagination metadata, Laravel Sanctum authentication, and UUID-based public identifiers so internal database IDs are not exposed to clients.",
+    ],
+    responsibilities: [
+      "Developed Laravel and PostgreSQL APIs for courses, quizzes, progress tracking, and certificate verification.",
+      "Connected Vue.js and TypeScript course management screens and learner dashboards to authenticated Laravel Sanctum endpoints.",
+      "Standardized validation errors and pagination metadata and used public UUIDs to keep internal database IDs out of API responses.",
+      "Designed relational tables and resource endpoints for courses, learner progress, quizzes, and certificates.",
+    ],
+    features: [
+      "Laravel Sanctum authentication and public UUIDs.",
+      "Course administration, learning progress, quizzes, and certificate verification.",
+      "Consistent API errors and pagination metadata for Vue screens.",
+    ],
+    results: [
+      "Learners can follow progress and take quizzes within the same platform that manages their courses.",
+      "Administrators can verify certificates through public identifiers without exposing internal database keys.",
+    ],
+    featured: true,
+    featuredOrder: 5,
+    decisions: [
+      { decision: "Use Laravel for fullstack delivery.", reason: "Laravel provides built-in authentication, ORM, and templating for fast end-to-end feature delivery by a single developer.", tradeOff: "Monolithic architecture is harder to split later than a Go or Node.js API." },
+      { decision: "Use Google OAuth for user authentication.", reason: "HISSA investors expect a secure and low-friction login experience.", tradeOff: "OAuth adds external dependency on Google\u0027s service availability." },
+      { decision: "Separate Academy and Charts as modules within the same Laravel app.", reason: "Three-month internship timeline made separate services impractical.", tradeOff: "Module boundaries become important as features diverge." },
+    ],
+    challenges: [
+      { challenge: "Keeping learning workflows and analytics endpoints consistent across multiple frontend screens.", solution: "Defined shared response conventions, validation rules, pagination metadata, and resource boundaries.", lesson: "Consistent contracts reduce frontend integration cost as feature areas grow." },
+      { challenge: "Preventing internal database identifiers from leaking into public API URLs.", solution: "Used UUID-based public identifiers and structured resource endpoints.", lesson: "Public API identifiers should be designed as part of the domain boundary." },
+    ],
+    links: [
+      { label: "GitHub", href: "https://github.com/mustafamadjid/hissa-academy" },
+    ],
+  },
+  {
     slug: "web-based-examination-system",
-    name: "Web-Based Examination System",
-    period: "Mar 2026",
-    year: "2026",
-    role: "Fullstack Developer",
+    name: "Final Project - Web-Based Examination System",
+    org: "campus",
+    period: "Dec 2025 – Mar 2026",
+    role: "Fullstack Engineer",
     type: "Academic Final Project",
     status: "Completed",
     problem:
       "SMA IT Fitrah Insani needed a structured exam platform to replace inconsistent manual administration, improve question management, and support concurrent exam sessions.",
     description:
       "A school examination platform with Go backend, React frontend, and PostgreSQL designed for structured exam administration, question management, concurrent sessions, and automated grading.",
-    result:
-      "Supported concurrent sessions for 30 users at 0% error rate under load testing; SUS score 71.88 versus 60 on the previous system.",
-    stack: ["Go", "React.js", "PostgreSQL", "Docker"],
-    images: [
-      {
-        src: examImageTwo,
-        alt: "Web-based examination system preview",
-        caption: "Examination dashboard preview",
-      },
-      {
-        src: examImageOne,
-        alt: "Exam management interface preview",
-        caption: "Exam management flow",
-      },
-      {
-        src: examImageThree,
-        alt: "Student exam interface preview",
-        caption: "Student-side experience",
-      },
-    ],
+    result: "Supported concurrent sessions for 25 students and 5 teachers without downtime during those sessions.",
+    stack: ["Go", "React", "TypeScript", "PostgreSQL", "Docker"],
+    images: imagesFor("web-based-examination-system"),
     overview: [
       "SMA IT Fitrah Insani relied on fragmented manual processes for exam administration. Question import workflows were inconsistent, exam session management had no centralized system, and the previous platform received a lower usability score.",
       "This system was built to provide structured exam lifecycle management from question creation and import to exam session scheduling, student participation, and submission handling — all through a unified web interface.",
     ],
     responsibilities: [
-      "Requirements analysis and system design.",
-      "Backend architecture and REST API development using Go with repository pattern.",
-      "Database design using PostgreSQL with normalization and indexing.",
-      "React frontend for exam management and student-facing interfaces.",
-      "Authentication and role separation for teachers and students.",
-      "Docker-based deployment with Docker Compose on an Ubuntu VPS behind Traefik reverse proxy.",
-      "Black-box testing to validate user workflows, input validation, and expected system behavior.",
-      "White-box testing to validate internal logic, control flow, and backend implementation paths.",
-      "Performance testing using k6 covering baseline (5 VUs) and load (25–100 VUs) scenarios.",
-      "Usability evaluation using System Usability Scale methodology.",
+      "Built a Go REST API and React application in TypeScript for SMA IT Fitrah Insani Bandar Lampung, with PostgreSQL for exam data.",
+      "Processed imports of 50+ questions per batch and grading tasks with Go workers, channels, context cancellation, and WaitGroup.",
+      "Configured Docker and Traefik on an Ubuntu VPS to serve the application.",
+      "Tested exam workflows with k6, ran functional tests, and evaluated usability with the System Usability Scale (SUS).",
     ],
     features: [
-      "Exam lifecycle management (create, schedule, activate, close).",
-      "Question bank with bulk import workflow supporting 50+ questions per operation.",
-      "Concurrent exam sessions with token-based access control.",
-      "Automated scoring and grading.",
-      "Role-based access for teachers and students.",
-      "Graceful shutdown and worker lifecycle management.",
+      "Batch imports of 50+ questions and background grading.",
+      "Concurrent exam sessions for teachers and students.",
+      "Worker coordination with goroutines, channels, cancellation, and graceful shutdown.",
+      "Containerized deployment on an Ubuntu VPS.",
     ],
     results: [
-      "Achieved a System Usability Scale score of 71.88, compared with 60 for the previous system.",
-      "Supported concurrent exam sessions for 25 students and 5 teachers in the tested environment.",
-      "Performance testing across 5–100 virtual users showed 0% error rate with average response time of 18.6–29.4 ms on a 4 vCPU / 4 GB RAM VPS.",
-      "Successfully deployed using Docker, Docker Compose, and Traefik on Ubuntu VPS.",
-      "Delivered a complete final project with separated backend, frontend, and database layers.",
+      "Supported concurrent sessions for 25 students and 5 teachers without downtime during those sessions.",
+      "Recorded zero failed requests and zero exam flow failures in a 10-minute k6 test with 100 virtual users on a 4 vCPU, 4 GB server.",
+      "Passed 98% of functional tests and achieved a System Usability Scale score of 71.88.",
     ],
     featured: true,
-    featuredOrder: 2,
+    featuredOrder: 4,
     decisions: [
       { decision: "Use Go for backend API.", reason: "Go concurrency model supports concurrent exam sessions and predictable latency.", tradeOff: "Go ecosystem is smaller than Node.js for complex frontend tasks." },
       { decision: "Use PostgreSQL.", reason: "Exam data is strongly relational and needs transactional consistency.", tradeOff: "Structured migrations add setup overhead and schema changes require planning." },
@@ -333,18 +708,17 @@ export const projects: Project[] = [
   },
   {
     slug: "itera-ppid-system",
-    name: "ITERA PPID System",
-    period: "Jul 2025 – Aug 2025",
-    year: "2025",
-    role: "Backend Developer Intern",
+    name: "PPID ITERA - Public Information Disclosure",
+    org: "campus",
+    period: "Jun 2025 – Aug 2025",
+    role: "Backend Developer",
     type: "Institutional Information System",
     status: "Internship project",
     problem:
       "The public relations office used a legacy WordPress system with non-functional features and no maintenance, requiring a structured replacement for public information request handling.",
     description:
       "Institutional public information management system built to replace a legacy WordPress platform with a maintainable Laravel and MySQL backend.",
-    result:
-      "Delivered a structured backend for public information workflows, deployed using Docker and Docker Compose on an Ubuntu VPS.",
+    result: "Replaced fragmented administrative workflows with a single web application for the public relations office.",
     stack: ["Laravel", "MySQL", "Docker"],
     images: [
       {
@@ -363,27 +737,21 @@ export const projects: Project[] = [
       "The replacement system was developed to provide a structured backend for managing public information requests, administrative content publication, and institutional records.",
     ],
     responsibilities: [
-      "Developed backend features using Laravel and MySQL.",
-      "Designed database schema for public information workflows.",
-      "Implemented data handling for request and administrative content modules.",
-      "Deployed the system using Docker and Docker Compose on an Ubuntu VPS.",
-      "Collaborated with office stakeholders to align features with daily operational needs.",
+      "Developed PHP and Laravel modules to manage public information, institutional documents, and administrative content.",
+      "Implemented REST endpoints and server-side business rules using Eloquent ORM and MySQL.",
+      "Separated administrative screens, business rules, and database operations while replacing legacy functionality.",
     ],
     features: [
-      "Public information request data management.",
-      "Administrative publication workflow support.",
-      "Relational database structure for institutional records.",
-      "Docker-based deployment on Linux VPS.",
-      "Separation of administrative workflow, application logic, and data model.",
+      "Central administrator panel for public information and documents.",
+      "REST API access to institutional content.",
+      "Relational data management with MySQL and Eloquent.",
     ],
     results: [
-      "Replaced a legacy WordPress system with a maintainable Laravel backend.",
-      "Structured data flows for public information services.",
-      "Deployed successfully using Docker on Ubuntu VPS.",
-      "Gained practical experience working with real stakeholder requirements in an institutional context.",
+      "Replaced fragmented administrative workflows with a single web application for the public relations office.",
+      "Staff can manage documents and public information from the same panel.",
     ],
     featured: true,
-    featuredOrder: 4,
+    featuredOrder: 7,
     decisions: [
       { decision: "Replace WordPress with Laravel.", reason: "WordPress site was unmaintained and broken; Laravel supports structured relational backend and institutional workflows.", tradeOff: "Longer setup than customizing a theme, but easier to maintain over time." },
       { decision: "Use MySQL for the relational database.", reason: "Institutional records fit a relational model and MySQL is widely supported on the target VPS.", tradeOff: "Less native JSON support than PostgreSQL for future dynamic content." },
@@ -395,63 +763,66 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "tokoijo-ecommerce",
+    name: "TokoIjo - E-Commerce Web Application",
+    org: "campus",
+    role: "Web Programming Course Project",
+    type: "Course project",
+    description: "An e-commerce web application with a React storefront and a Python Pyramid backend.",
+    result: "Delivered a working storefront and backend for the final web programming assignment.",
+    stack: ["React","Tailwind CSS","Python","Pyramid","PostgreSQL"],
+    images: imagesFor("tokoijo-ecommerce"),
+    overview: [],
+    responsibilities: [
+      "Built the storefront with React and Tailwind CSS for a web programming course.",
+      "Implemented a Python backend using the Pyramid framework and PostgreSQL.",
+      "Connected the web client to the server through REST APIs.",
+    ],
+    features: [
+      "React storefront styled with Tailwind CSS.",
+      "Headless architecture with REST communication.",
+      "Python Pyramid services backed by PostgreSQL.",
+    ],
+    results: [
+      "Delivered a working storefront and backend for the final web programming assignment.",
+      "The frontend accesses server data through HTTP endpoints, keeping database access within the Python application.",
+    ],
+  },
+  {
     slug: "green-education-information-system",
-    name: "Green Education Information System",
+    name: "Environmental Education - Banjar Agung Village",
+    org: "campus",
     period: "Sep 2024 – Dec 2024",
-    year: "2024",
-    role: "Project Manager & Backend Developer",
+    role: "Backend Developer",
     type: "Information System",
     status: "Completed",
     problem:
       "Environmental reporting and illegal waste disposal data lacked a centralized system, requiring coordination across an 8-person development team for a village-level solution.",
     description:
-      "Information system for environmental reporting and illegal waste disposal tracking built with Express.js and MySQL, led as project manager with backend development responsibilities.",
-    result:
-      "Led an 8-member team to deliver a functional information system deployed on shared hosting, coordinating backend API development with frontend and system design teams.",
+      "Environmental education site for Banjar Agung Village, with an Express.js backend and MySQL database.",
+    result: "Connected the village education website to a database-backed service.",
     stack: ["Express.js", "MySQL"],
-    images: [
-      {
-        src: ecoImageOne,
-        alt: "Green education information system preview",
-        caption: "Information system preview",
-      },
-      {
-        src: ecoImageTwo,
-        alt: "Green education content management preview",
-        caption: "Content management context",
-      },
-      {
-        src: ecoImageThree,
-        alt: "Green education data workflow preview",
-        caption: "Operational data flow",
-      },
-    ],
+    images: imagesFor("green-education-information-system"),
     overview: [
       "The project addressed the absence of a centralized system for environmental reporting and illegal waste disposal location tracking at the village level.",
       "As project manager and backend developer, I coordinated an 8-person team comprising 3 frontend developers, 1 requirement analyst, and 3 system designers while also building the Express.js API and MySQL database layer.",
     ],
     responsibilities: [
-      "Led an 8-member project team as project manager.",
-      "Designed and implemented the Express.js backend API.",
-      "Modeled the MySQL database for environmental reporting data.",
-      "Maintained API contracts to coordinate frontend and backend development.",
-      "Managed project scope, timeline, and team coordination.",
+      "Built and maintained the Express.js backend for a village environmental education site.",
+      "Managed the MySQL database and the server operations that supply content to the website.",
+      "Worked with frontend developers to integrate the pages with backend services.",
     ],
     features: [
-      "Environmental reporting data management.",
-      "Illegal waste disposal location tracking.",
-      "Express.js API for core system operations.",
-      "MySQL-backed information storage.",
-      "Team-structured project with clear role separation.",
+      "Express.js services for environmental education pages.",
+      "MySQL storage for site data.",
+      "Server responses integrated with the user-facing website.",
     ],
     results: [
-      "Delivered a functional information system within the academic semester timeline.",
-      "Successfully deployed on shared hosting for stakeholder access.",
-      "Coordinated backend API development across 3 frontend developers.",
-      "Gained practical leadership and project management experience with an 8-person team.",
+      "Connected the village education website to a database-backed service.",
+      "The frontend team can display stored educational content through the application backend.",
     ],
     featured: true,
-    featuredOrder: 5,
+    featuredOrder: 8,
     decisions: [
       { decision: "Use Express.js for backend.", reason: "Team had JavaScript experience, Express.js is lightweight and fast to prototype.", tradeOff: "Less structured than Laravel or Go for module boundaries and middleware composition." },
       { decision: "Use MySQL for structured reporting data.", reason: "Reporting entities (location, waste type) fit a relational model and MySQL was available on shared hosting.", tradeOff: "Shared hosting limits index and query tuning, which can add latency at scale." },
@@ -464,257 +835,45 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "hissa-stock-analysis-dashboard",
-    name: "HISSA Stock Analysis Dashboard",
-    period: "Jun 2026 - Sep 2026",
-    year: "2026",
-    role: "Fullstack Engineer Intern",
-    type: "Internship Project",
-    status: "Completed",
-    problem:
-      "Investors needed a clear way to explore stock accumulation, distribution, net value, and foreign/domestic investor flows across configurable date ranges and stock codes.",
-    description:
-      "A full-stack stock market analytics dashboard built with Laravel, PostgreSQL, Vue 3, and TypeScript for exploring market flows through interactive charts and rankings.",
-    result:
-      "Centralized filtered, aggregated, ranked, and paginated market analytics into reusable RESTful APIs and interactive visualizations for frontend decision support.",
-    stack: [
-      "Laravel",
-      "PostgreSQL",
-      "Vue 3",
-      "TypeScript",
-      "Apache ECharts",
-      "TanStack Vue Query",
-      "Zod",
-    ],
-    images: [
-      {
-        src: stockDashboardImageOne,
-        alt: "HISSA stock analysis dashboard preview",
-        caption: "Market analytics dashboard",
-      },
-      {
-        src: stockDashboardImageTwo,
-        alt: "HISSA stock flow visualization preview",
-        caption: "Investor flow visualization",
-      },
-      {
-        src: stockDashboardImageThree,
-        alt: "HISSA stock ranking visualization preview",
-        caption: "Stock ranking and heatmap views",
-      },
-    ],
-    overview: [
-      "The dashboard turns stock-market data into practical views for accumulation, distribution, net value, and foreign/domestic investor flows. Users can narrow the analysis by date range and stock code while comparing ranked and aggregated results.",
-      "The system combines a feature-oriented Laravel backend with a Vue 3 and TypeScript frontend so analytics endpoints, chart mappers, validation, and caching remain reusable across the dashboard.",
-    ],
+    slug: "adventure-of-gozy-cat",
+    name: "The Adventure of Gozy Cat",
+    org: "campus",
+    role: "Game Programmer",
+    type: "Course project",
+    description: "A 2D platform game written in Python, with levels tied to a storyline.",
+    result: "Delivered a playable Python platformer for a university assignment.",
+    stack: ["Python","2D platformer"],
+    images: imagesFor("adventure-of-gozy-cat"),
+    overview: [],
     responsibilities: [
-      "Developed the full-stack dashboard using Laravel, PostgreSQL, Vue 3, and TypeScript.",
-      "Built RESTful analytics APIs with date-range filtering, stock-code filtering, aggregation, ranking, pagination, and configurable analytical parameters.",
-      "Structured backend modules with repositories, services, contracts, controllers, and domain-specific features.",
-      "Implemented frontend data fetching and caching with TanStack Vue Query.",
-      "Added API response validation with Zod and reusable chart mappers for consistent visualizations.",
-      "Added API parameter validation, IP-based throttling, request/query performance logging, and automated testing.",
+      "Implemented character movement and obstacle interactions in Python for a 2D platform game.",
+      "Programmed progression between levels and connected gameplay to the storyline.",
+      "Combined the movement, obstacle, and progression logic into a playable course project.",
     ],
     features: [
-      "Net value rankings and investor dominance ratios.",
-      "Stock heatmaps and foreign-flow scatter plots.",
-      "Cumulative net value and investor net-flow charts using Apache ECharts.",
-      "Configurable analytical parameters for frontend visualization.",
-      "Reusable feature modules and chart mappers for consistent data presentation.",
+      "Player movement in a two-dimensional environment.",
+      "Obstacle interactions throughout each level.",
+      "A storyline that advances as the player completes stages.",
     ],
     results: [
-      "Delivered a unified dashboard for accumulation, distribution, net value, and investor-flow analysis.",
-      "Supported consistent analytics responses through filterable, aggregatable, ranked, and paginated API endpoints.",
-      "Improved maintainability through feature-oriented backend boundaries and reusable frontend modules.",
-      "Added automated coverage with Pest, Vitest, Vue Test Utils, and TypeScript type checking.",
-    ],
-    featured: true,
-    featuredOrder: 6,
-    testing: {
-      scenario:
-        "Automated API, frontend component, data-mapping, and TypeScript validation checks for analytics workflows.",
-      environment: "Laravel, Pest, Vue 3, Vitest, Vue Test Utils, and TypeScript.",
-      metrics: [
-        "API parameter validation and throttling behavior covered.",
-        "Frontend chart and response-mapping workflows covered.",
-        "TypeScript type checking used to catch contract mismatches before release.",
-      ],
-    },
-    links: [
-      { label: "GitHub", href: "https://github.com/mustafamadjid/project-hissa-sandbox" },
-    ],
-  },
-  {
-    slug: "hissa-academy-learning-platform",
-    name: "HISSA Academy Learning Platform",
-    period: "Jun 2026 - Sep 2026",
-    year: "2026",
-    role: "Fullstack Engineer Intern",
-    type: "Internship Project",
-    status: "Completed",
-    problem:
-      "HISSA needed a learning platform for course delivery, learning progress, quizzes, and certificates while its frontend also consumed structured stock-market analytics from backend APIs.",
-    description:
-      "A Laravel and PostgreSQL learning platform with Vue.js and TypeScript interfaces for course management, dashboards, user workflows, certificates, and stock-market data visualization.",
-    result:
-      "Delivered consistent authenticated learning workflows and structured analytics responses while keeping public identifiers separate from internal database IDs.",
-    stack: ["Laravel", "PostgreSQL", "Vue.js", "TypeScript", "Laravel Sanctum"],
-    images: [
-      {
-        src: learningPlatformImageOne,
-        alt: "HISSA Academy learning platform preview",
-        caption: "Academy platform overview",
-      },
-      {
-        src: learningPlatformImageTwo,
-        alt: "HISSA Academy course management preview",
-        caption: "Course management workflow",
-      },
-      {
-        src: learningPlatformImageThree,
-        alt: "HISSA Academy learning dashboard preview",
-        caption: "Learning dashboard",
-      },
-      {
-        src: learningPlatformImageFour,
-        alt: "HISSA Academy stock analytics preview",
-        caption: "Stock analytics interface",
-      },
-    ],
-    overview: [
-      "HISSA Academy combines learning content and investor workflows in one platform. The system supports authentication, course management, progress tracking, quizzes, certificate verification, dashboards, and stock-market data visualization.",
-      "The backend uses Laravel and PostgreSQL with consistent resource endpoints, validation handling, pagination metadata, Laravel Sanctum authentication, and UUID-based public identifiers so internal database IDs are not exposed to clients.",
-    ],
-    responsibilities: [
-      "Developed RESTful APIs and backend modules using Laravel and PostgreSQL for authentication, course management, learning progress, quizzes, and certificate verification.",
-      "Built Vue.js and TypeScript interfaces for course management, dashboards, user workflows, and data visualization.",
-      "Developed stock-market analytics APIs with server-side filtering, aggregation, grouping, and pagination.",
-      "Designed consistent API responses, validation handling, pagination metadata, and Laravel Sanctum authentication flows.",
-      "Used UUID-based public identifiers and structured resource endpoints to avoid exposing internal database IDs.",
-    ],
-    features: [
-      "Course management, learning progress tracking, quizzes, and certificate verification.",
-      "Authenticated dashboards and role-based user workflows.",
-      "Server-side analytics filtering, aggregation, grouping, and pagination.",
-      "Structured API response conventions and pagination metadata.",
-      "UUID-based public identifiers for safer resource endpoints.",
-    ],
-    results: [
-      "Delivered a unified Academy experience for course delivery and investor learning workflows.",
-      "Transformed financial data into structured API responses ready for frontend visualization.",
-      "Established consistent authentication, validation, pagination, and public-resource conventions.",
-      "Kept client-facing identifiers separate from internal relational database IDs.",
-    ],
-    featured: true,
-    featuredOrder: 3,
-    decisions: [
-      { decision: "Use Laravel for fullstack delivery.", reason: "Laravel provides built-in authentication, ORM, and templating for fast end-to-end feature delivery by a single developer.", tradeOff: "Monolithic architecture is harder to split later than a Go or Node.js API." },
-      { decision: "Use Google OAuth for user authentication.", reason: "HISSA investors expect a secure and low-friction login experience.", tradeOff: "OAuth adds external dependency on Google\u0027s service availability." },
-      { decision: "Separate Academy and Charts as modules within the same Laravel app.", reason: "Three-month internship timeline made separate services impractical.", tradeOff: "Module boundaries become important as features diverge." },
-    ],
-    challenges: [
-      { challenge: "Keeping learning workflows and analytics endpoints consistent across multiple frontend screens.", solution: "Defined shared response conventions, validation rules, pagination metadata, and resource boundaries.", lesson: "Consistent contracts reduce frontend integration cost as feature areas grow." },
-      { challenge: "Preventing internal database identifiers from leaking into public API URLs.", solution: "Used UUID-based public identifiers and structured resource endpoints.", lesson: "Public API identifiers should be designed as part of the domain boundary." },
-    ],
-    links: [
-      { label: "GitHub", href: "https://github.com/mustafamadjid/hissa-academy" },
-    ],
-  },
-  {
-    slug: "hissa-financial-data-engine",
-    name: "HISSA Financial Data Engine",
-    period: "Jun 2026 - Sep 2026",
-    year: "2026",
-    role: "Backend Engineer",
-    type: "Financial Data Platform",
-    status: "Completed",
-    problem:
-      "Financial filing data needs a traceable and reliable path from XBRL discovery and parsing through validation, normalization, and publication.",
-    description:
-      "An end-to-end financial data processing pipeline for XBRL and iXBRL filings, combining a Laravel backend with a Python Arelle parser and operational review workflows.",
-    result:
-      "Created a controlled pipeline for publishing normalized financial data with source lineage, immutable raw facts, quality gates, versioned contracts, and reprocessing support.",
-    stack: [
-      "Laravel",
-      "PHP",
-      "Python",
-      "Arelle",
-      "Redis",
-      "MySQL",
-      "Vue 3",
-      "TypeScript",
-      "Inertia.js",
-      "JSON Schema",
-      "OpenAPI",
-    ],
-    images: [
-      {
-        src: fdeImageOne,
-        alt: "HISSA financial data engine dashboard preview",
-        caption: "Financial data engine overview",
-      },
-      {
-        src: fdeImageTwo,
-        alt: "HISSA financial data engine pipeline preview",
-        caption: "Pipeline monitoring workflow",
-      },
-      {
-        src: fdeImageThree,
-        alt: "HISSA financial data engine validation preview",
-        caption: "Validation and review workflow",
-      },
-      {
-        src: fdeImageFour,
-        alt: "HISSA financial data engine concept mapping preview",
-        caption: "Concept mapping and financial data review",
-      },
-    ],
-    overview: [
-      "The engine processes XBRL and iXBRL filings from discovery and artifact download to parsing, normalization, validation, and publishing. A Python-based Arelle parser extracts facts, contexts, units, dimensions, and filing metadata for the Laravel backend.",
-      "The system treats data quality and lineage as first-class concerns: raw facts remain immutable, decimal precision and XBRL nil values are preserved, and normalized financial concepts are governed by versioned mapping rules and contracts.",
-    ],
-    responsibilities: [
-      "Built filing discovery, artifact download, parsing, normalization, validation, and publishing stages.",
-      "Integrated the Python Arelle parser with a Laravel backend to extract financial facts, contexts, units, dimensions, and filing metadata.",
-      "Implemented asynchronous Laravel Queue and Redis processing with stage-specific jobs, retry policies, idempotency controls, correlation IDs, and reprocessing workflows.",
-      "Designed canonical financial data models and versioned mapping rules for source-specific XBRL concepts.",
-      "Defined versioned JSON Schema and OpenAPI contracts for parser outputs, raw facts, normalized facts, mapping rules, validation results, and published data.",
-      "Developed operational dashboards for pipeline monitoring, financial-data review, concept mapping, validation results, retry, and controlled reprocessing.",
-    ],
-    features: [
-      "Quality gates with VERIFIED, REVIEW_REQUIRED, and FAILED states before publishing.",
-      "Source lineage and immutable raw fact storage for traceability.",
-      "Preservation of decimal precision and XBRL nil values.",
-      "Versioned mapping rules and canonical financial data models.",
-      "Stage-specific asynchronous jobs with retry and idempotency controls.",
-      "Operational monitoring, review, retry, and controlled reprocessing dashboards.",
-    ],
-    results: [
-      "Delivered a traceable pipeline from filing discovery to published financial data.",
-      "Separated raw source facts from normalized financial concepts without losing lineage.",
-      "Prevented unverified data from being published through explicit quality gates.",
-      "Established machine-readable JSON Schema and OpenAPI contracts for cross-service integration.",
-    ],
-    featured: true,
-    featuredOrder: 1,
-    links: [
-      { label: "GitHub", href: "https://github.com/mustafamadjid/financial-data-engine" },
+      "Delivered a playable Python platformer for a university assignment.",
+      "Players can navigate obstacles and progress through multiple levels to complete the story.",
     ],
   },
 ];
 
 export const education = [
   {
-    school: "Institut Teknologi Sumatera",
-    degree: "B.S. Informatics Engineering",
-    period: "Aug 2022 – 2026",
-    detail: "GPA: 3.60/4.00",
+    school: "Institut Teknologi Sumatera (ITERA)",
+    degree: "Bachelor of Engineering (B.E.), Informatics Engineering",
+    period: "Sep 2022 – Sep 2026",
+    detail: "GPA 3.60/4.00",
   },
   {
     school: "SMA IT Fitrah Insani Bandar Lampung",
     degree: "Natural Sciences",
     period: "May 2019 – May 2022",
-    detail: "Score: 90, Best Student",
+    detail: "Score 90, Best Student",
   },
 ];
 

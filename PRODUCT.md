@@ -12,7 +12,7 @@ The primary audience is recruiters, hiring managers, engineering managers, and s
 
 ## Product Purpose
 
-This is a personal software engineering portfolio website. It communicates Athaullah Mustafa Madjid's backend-focused and full-stack engineering profile through real experience, project case studies, technical strengths, measurable outcomes, a resume, and direct contact paths.
+This is a personal software engineering portfolio website. It communicates Athaullah Mustafa Madjid's junior software engineering profile (backend and full-stack) through real experience, project case studies, technical strengths, measurable outcomes, a resume, and direct contact paths.
 
 Success means a qualified visitor can quickly understand who Mustafa is, what engineering work he specializes in, what he has delivered, and how to review evidence or start a conversation.
 
@@ -39,7 +39,8 @@ Visitors primarily scan the home page on mobile, tablet, or desktop, then move i
 
 - The existing personal identity and content should remain recognizable.
 - The visual direction should stay clean, professional, modern, engineering-oriented, minimal but not empty, and highly readable.
-- Existing black-and-white visual decisions may be preserved where they support clarity and the personal brand.
+- Visual direction: soft, matte colors with motion-driven scrolling and an explorable 3D world of projects. Every project must stay reachable without 3D or animation.
+- The latest CV in `public/` is the source of truth for portfolio facts.
 - Important portfolio content receives stronger visual priority than decoration.
 
 ## Evidence on Hand
