@@ -15,6 +15,7 @@ import {
   siGrafana,
   siK6,
   siLaravel,
+  siN8n,
   siNextdotjs,
   siOpenapiinitiative,
   siPostgresql,
@@ -47,6 +48,7 @@ const bottomRow: Tool[] = [
   fromIcon(siK6),
   fromIcon(siTraefikproxy, "Traefik"),
   fromIcon(siOpenapiinitiative, "OpenAPI"),
+  fromIcon(siN8n),
 ];
 
 const Logo = ({ tool }: { tool: Tool }) =>

@@ -65,8 +65,8 @@ export const skillCategories: SkillCategory[] = [
     items: ["Playwright", "Pest", "Vitest", "k6", "Unit testing", "API testing", "Load testing"],
   },
   {
-    title: "DevOps",
-    items: ["Docker", "Linux", "Git", "Traefik", "Prometheus", "Grafana", "Infisical", "n8n"],
+    title: "DevOps & Automation",
+    items: ["Docker", "Linux", "Git", "Traefik", "Prometheus", "Grafana", "Infisical", "n8n", "Workflow automation"],
   },
 ];
 
