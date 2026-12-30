@@ -23,7 +23,7 @@ const hasWebGL = () => {
 
 const Fallback = () => (
   <p className="grid h-full place-items-center px-8 text-center text-sm font-semibold text-muted">
-    The 3D world could not load on this device. Every project is still available from the buttons below.
+    The 3D world could not load on this device. Every project is still listed in the Projects section.
   </p>
 );
 
@@ -240,35 +240,6 @@ const ExploreSection = () => {
               </motion.aside>
             ) : null}
           </AnimatePresence>
-        </div>
-
-        <div className="mt-6 grid gap-5 md:grid-cols-3">
-          {zones.map((zone) => (
-            <div key={zone.id}>
-              <p className="eyebrow">
-                {zone.label} · {zone.caption}
-              </p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {stations
-                  .filter((item) => item.zone === zone.id)
-                  .map((item) => (
-                    <li key={item.id}>
-                      <button
-                        type="button"
-                        aria-pressed={activeId === item.id}
-                        onClick={() => {
-                          select(item.id);
-                          stageRef.current?.scrollIntoView({ block: "nearest" });
-                        }}
-                        className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${activeId === item.id ? "border-ink bg-ink text-cream" : "border-ink/20 bg-cream/60 hover:border-ink"}`}
-                      >
-                        {item.label}
-                      </button>
-                    </li>
-                  ))}
-              </ul>
-            </div>
-          ))}
         </div>
       </div>
     </section>

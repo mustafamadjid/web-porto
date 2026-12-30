@@ -46,7 +46,7 @@ Visitors primarily scan the home page on mobile, tablet, or desktop, then move i
 ## Evidence on Hand
 
 - Personal and portfolio content: `src/data/portfolio-data.ts`.
-- Resume: `public/Athaullah-Mustafa-Madjid-Software-Engineer-CV.pdf`.
+- Resume: `public/athaullah_resume.pdf`.
 - Project screenshots and supporting imagery: `src/assets/images/project/` and `src/assets/images/`.
 - GitHub, LinkedIn, email, location, experience history, skills, project outcomes, and case-study details are represented in the portfolio data.
 - The repository contains no separate customer testimonials or press evidence; future work must not fabricate them.

@@ -1,4 +1,7 @@
 import whopsOperationsPlatform0 from "../assets/images/linkedin-projects/whops-operations-platform/03.jpg";
+import weeklyMeetingDashboard0 from "../assets/images/linkedin-projects/weekly-meeting-dashboard/1.png";
+import weeklyMeetingDashboard1 from "../assets/images/linkedin-projects/weekly-meeting-dashboard/2.png";
+import weeklyMeetingDashboard2 from "../assets/images/linkedin-projects/weekly-meeting-dashboard/3.png";
 import employeeKpiPerformance0 from "../assets/images/linkedin-projects/employee-kpi-performance/04.jpg";
 import employeeKpiPerformance1 from "../assets/images/linkedin-projects/employee-kpi-performance/01.jpg";
 import employeeKpiPerformance2 from "../assets/images/linkedin-projects/employee-kpi-performance/02.jpg";
@@ -40,6 +43,11 @@ import adventureOfGozyCat1 from "../assets/images/linkedin-projects/adventure-of
 export const projectImages: Record<string, { src: string; caption: string }[]> = {
   "whops-operations-platform": [
     { src: whopsOperationsPlatform0, caption: "Menu sales ranking" },
+  ],
+  "weekly-meeting-dashboard": [
+    { src: weeklyMeetingDashboard0, caption: "Purchasing review cards" },
+    { src: weeklyMeetingDashboard1, caption: "Sales projection drill-down" },
+    { src: weeklyMeetingDashboard2, caption: "Finance review cards" },
   ],
   "employee-kpi-performance": [
     { src: employeeKpiPerformance0, caption: "Indicator weights by division" },

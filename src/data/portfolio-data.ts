@@ -13,14 +13,14 @@ export const personalInfo = {
   currentCompany: "WaHaHa Group",
   location: "Lampung, Indonesia",
   email: "madjidmustafa@gmail.com",
-  resumeUrl: "/Athaullah-Mustafa-Madjid-Software-Engineer-CV.pdf",
+  resumeUrl: "/athaullah_resume.pdf",
   githubUrl: "https://github.com/mustafamadjid",
   linkedinUrl:
     "https://www.linkedin.com/in/athaullah-mustafa-madjid-60a330245/",
   heroCopy:
-    "I build restaurant operations software at WaHaHa Group: backend services, PostgreSQL schemas, dashboards in Next.js and TypeScript, and language-model features for recipe costing.",
+    "I maintain and improve WHOPS, WaHaHa Group's platform for multi-outlet restaurant operations: KPI dashboards, automated purchasing and HR workflows, and language-model features for ingredient substitution and recipe costing.",
   about:
-    "I develop backend services, design PostgreSQL schemas, and build dashboards with Next.js and TypeScript. My work includes integrating language models into recipe costing, processing financial filings with Laravel and Python, and building concurrent exam workflows in Go.",
+    "I am a junior software engineer at WaHaHa Group, where I maintain and improve WHOPS. I build KPI dashboards, automate purchasing and HR workflows, and integrate language models for ingredient substitution and recipe costing. I have also developed Laravel and PostgreSQL APIs for an online learning platform and built a school examination system with Go, React, and PostgreSQL.",
   principles:
     "I prefer clear separation of concerns, explicit API contracts, normalized data models, and engineering decisions that can be explained and tested.",
 };
@@ -57,8 +57,8 @@ export const skillCategories: SkillCategory[] = [
     items: ["TypeScript", "JavaScript", "React", "Next.js", "Vue.js", "Apache ECharts"],
   },
   {
-    title: "Data & Storage",
-    items: ["PostgreSQL", "MySQL", "Redis", "SQL", "RustFS", "S3-compatible object storage"],
+    title: "Data",
+    items: ["PostgreSQL", "MySQL", "Redis", "SQL", "Relational data modeling"],
   },
   {
     title: "Testing",
@@ -66,7 +66,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: "DevOps",
-    items: ["Docker", "Linux", "Git", "Traefik", "Prometheus", "Grafana", "Infisical"],
+    items: ["Docker", "Linux", "Git", "Traefik", "Prometheus", "Grafana", "Infisical", "n8n"],
   },
 ];
 
@@ -87,8 +87,11 @@ export const experiences: Experience[] = [
     organization: "WaHaHa Group",
     period: "Nov 2026 – Present",
     keyContributions: [
-      "Work with restaurant teams to translate purchasing, sales, and staffing policies into database models, APIs, and dashboards.",
-      "Build internal tools for multi-outlet operations and maintain containerized services, monitoring, and private network connectivity.",
+      "Built a Next.js dashboard replacing separate Notion reports with 40+ weekly performance metrics across 7 divisions. Used PostgreSQL materialized views for historical queries and added branch-level marketing reporting.",
+      "Created PostgreSQL views and WHOPS reports ranking dishes by quantity sold and cooking method. Redesigned budgeting screens for store managers and finance staff and updated the sales quotation interface.",
+      "Corrected unit handling for goods receiving, added a metric for unconfirmed supplier orders, and enabled kitchen staff to print labels before production was complete.",
+      "Built an n8n workflow for guest relations reply reporting and configured Grafana alerts to reach Slack through ChatKora. Added Traefik response-time monitoring.",
+      "Updated mobile break attendance screens and added photo reports and an HR follow-up workflow for employees.",
     ],
   },
   {
@@ -96,8 +99,9 @@ export const experiences: Experience[] = [
     organization: "PT HISSA Syariah Saham Indonesia",
     period: "Jun 2026 – Sep 2026",
     keyContributions: [
-      "Built Laravel APIs and Vue.js interfaces for online learning, stock analysis, and financial reporting.",
-      "Designed normalized PostgreSQL schemas and documented REST APIs for a three-tier application architecture.",
+      "Developed Laravel REST APIs and Vue.js interfaces for authentication, courses, quizzes, learning progress, and certificate verification.",
+      "Built PostgreSQL-backed stock analytics endpoints for filtering, aggregation, ranking, and pagination of investor-flow data.",
+      "Designed normalized PostgreSQL schemas for a three-tier application and documented REST contracts for frontend integration.",
     ],
   },
   {
@@ -105,7 +109,9 @@ export const experiences: Experience[] = [
     organization: "Institut Teknologi Sumatera",
     period: "Feb 2026 – Jun 2026",
     keyContributions: [
-      "Guided 60+ students through eight PostgreSQL labs on joins, constraints, and normalization. Reviewed schemas and debugged queries.",
+      "Guided 60+ students through eight hands-on PostgreSQL practicum sessions.",
+      "Taught joins, constraints, normalization, and relational modeling through database exercises.",
+      "Reviewed assignments and helped students diagnose SQL syntax, query logic, and schema design issues.",
     ],
   },
   {
@@ -113,7 +119,9 @@ export const experiences: Experience[] = [
     organization: "Public Relations Office of ITERA",
     period: "Jun 2025 – Aug 2025",
     keyContributions: [
-      "Replaced manual publishing workflows with a Laravel and MySQL admin panel for public information and institutional documents.",
+      "Developed Laravel backend modules for managing public information, institutional documents, and administrative content.",
+      "Designed MySQL tables and backend workflows for content organization and data management.",
+      "Consolidated fragmented publishing workflows into one administrator panel to simplify content maintenance.",
     ],
   },
 ];
@@ -184,14 +192,13 @@ export const projects: Project[] = [
     role: "Junior Fullstack Developer",
     type: "Enterprise operations management",
     description: "An operations management platform connecting reservations, recipes, and procurement across restaurant outlets.",
-    result: "Reduced initial home page rendering from 3.89 seconds to under 100 ms. Data requests continued after the first render.",
+    result: "Reduced initial home page rendering from 3.89 seconds to under 100 ms with React Suspense while data continued to load.",
     stack: ["Next.js","React","TypeScript"],
     images: imagesFor("whops-operations-platform"),
     overview: [],
     responsibilities: [
-      "Used React Suspense to display the home page while slower requests continued in the background.",
-      "Improved synchronization between reservations, recipes, and procurement across restaurant outlets.",
-      "Adapted the interface for mobile users and built operational dashboards in Next.js and TypeScript.",
+      "Maintained and improved the existing Next.js and TypeScript platform for multi-outlet restaurant operations, resolving workflow issues and extending operational features.",
+      "Improved synchronization between reservations, recipes, and procurement and adapted operations screens for mobile users.",
     ],
     features: [
       "Reservation, recipe, and procurement data shared across outlet workflows.",
@@ -199,8 +206,7 @@ export const projects: Project[] = [
       "Progressive rendering and mobile layouts for restaurant staff.",
     ],
     results: [
-      "Reduced initial home page rendering from 3.89 seconds to under 100 ms. Data requests continued after the first render.",
-      "Staff can open the interface while data loads and review operational and menu performance in the same application.",
+      "Reduced initial home page rendering from 3.89 seconds to under 100 ms with React Suspense while data continued to load.",
     ],
     featured: true,
     featuredOrder: 1,
@@ -248,9 +254,8 @@ export const projects: Project[] = [
     images: imagesFor("employee-kpi-performance"),
     overview: [],
     responsibilities: [
-      "Implemented department-specific targets and weighted scores using operations, purchasing, finance, and customer satisfaction data.",
-      "Built dashboards for comparing employee and department performance and exploring individual engagement survey metrics.",
-      "Implemented target attainment calculations for each department and linked survey summaries to detailed responses.",
+      "Implemented department-specific KPI targets and weighted scoring using operations, purchasing, finance, and customer satisfaction data.",
+      "Built performance dashboards with drill-down views for employee engagement survey results.",
     ],
     features: [
       "Department-specific KPI weights and targets.",
@@ -327,9 +332,8 @@ export const projects: Project[] = [
     images: imagesFor("location-based-break-attendance"),
     overview: [],
     responsibilities: [
-      "Implemented GPS checks against the location restrictions configured for each restaurant.",
-      "Applied outlet-specific break durations and automated reminders and session closure.",
-      "Built approval workflows for exceptions and reporting views for attendance history.",
+      "Validated break attendance by GPS with configurable location restrictions and break durations for each outlet.",
+      "Added reminders, automatic closure for overdue sessions, exception approvals, and attendance history reporting.",
     ],
     features: [
       "Configurable GPS restrictions and break durations for each outlet.",
@@ -379,9 +383,8 @@ export const projects: Project[] = [
     images: imagesFor("chatkora-ai-assistant"),
     overview: [],
     responsibilities: [
-      "Integrated FoodLM with the existing language model assistant to recommend ingredient substitutions for recipes.",
-      "Designed structured requests and responses between the assistant and specialized tools for ingredient recommendations.",
-      "Compared substitution costs using historical purchase prices and the quantity of each ingredient needed in the recipe.",
+      "Integrated FoodLM with the existing language model assistant through structured requests and responses for ingredient substitutions.",
+      "Compared the cost of substitutions using historical purchase prices from WHOPS and ingredient usage ratios.",
     ],
     features: [
       "FoodLM ingredient recommendations inside the existing assistant.",
@@ -611,10 +614,9 @@ export const projects: Project[] = [
       "The backend uses Laravel and PostgreSQL with consistent resource endpoints, validation handling, pagination metadata, Laravel Sanctum authentication, and UUID-based public identifiers so internal database IDs are not exposed to clients.",
     ],
     responsibilities: [
-      "Developed Laravel and PostgreSQL APIs for courses, quizzes, progress tracking, and certificate verification.",
-      "Connected Vue.js and TypeScript course management screens and learner dashboards to authenticated Laravel Sanctum endpoints.",
-      "Standardized validation errors and pagination metadata and used public UUIDs to keep internal database IDs out of API responses.",
-      "Designed relational tables and resource endpoints for courses, learner progress, quizzes, and certificates.",
+      "Built Laravel and PostgreSQL REST APIs for course management, quizzes, progress tracking, and certificate verification.",
+      "Integrated Vue.js and TypeScript interfaces for course administration and learner dashboards with Laravel Sanctum authentication.",
+      "Standardized API validation errors and pagination metadata, and used public UUIDs to avoid exposing internal database IDs.",
     ],
     features: [
       "Laravel Sanctum authentication and public UUIDs.",
@@ -652,7 +654,7 @@ export const projects: Project[] = [
       "SMA IT Fitrah Insani needed a structured exam platform to replace inconsistent manual administration, improve question management, and support concurrent exam sessions.",
     description:
       "A school examination platform with Go backend, React frontend, and PostgreSQL designed for structured exam administration, question management, concurrent sessions, and automated grading.",
-    result: "Supported concurrent sessions for 25 students and 5 teachers without downtime during those sessions.",
+    result: "Supported concurrent school sessions for 25 students and 5 teachers. A separate 10-minute k6 run with 100 virtual users recorded no failed requests or exam-flow failures on a 4 vCPU, 4 GB test server.",
     stack: ["Go", "React", "TypeScript", "PostgreSQL", "Docker"],
     images: imagesFor("web-based-examination-system"),
     overview: [
@@ -660,10 +662,8 @@ export const projects: Project[] = [
       "This system was built to provide structured exam lifecycle management from question creation and import to exam session scheduling, student participation, and submission handling — all through a unified web interface.",
     ],
     responsibilities: [
-      "Built a Go REST API and React application in TypeScript for SMA IT Fitrah Insani Bandar Lampung, with PostgreSQL for exam data.",
-      "Processed imports of 50+ questions per batch and grading tasks with Go workers, channels, context cancellation, and WaitGroup.",
-      "Configured Docker and Traefik on an Ubuntu VPS to serve the application.",
-      "Tested exam workflows with k6, ran functional tests, and evaluated usability with the System Usability Scale (SUS).",
+      "Built and deployed a Go, React, TypeScript, and PostgreSQL exam platform for SMA IT Fitrah Insani Bandar Lampung using Docker on Ubuntu.",
+      "Processed imports of 50+ questions per batch and grading jobs with goroutines, channels, context cancellation, and WaitGroup.",
     ],
     features: [
       "Batch imports of 50+ questions and background grading.",
@@ -672,9 +672,8 @@ export const projects: Project[] = [
       "Containerized deployment on an Ubuntu VPS.",
     ],
     results: [
-      "Supported concurrent sessions for 25 students and 5 teachers without downtime during those sessions.",
-      "Recorded zero failed requests and zero exam flow failures in a 10-minute k6 test with 100 virtual users on a 4 vCPU, 4 GB server.",
-      "Passed 98% of functional tests and achieved a System Usability Scale score of 71.88.",
+      "Supported concurrent school sessions for 25 students and 5 teachers. A separate 10-minute k6 run with 100 virtual users recorded no failed requests or exam-flow failures on a 4 vCPU, 4 GB test server.",
+      "Passed 98% of functional tests and achieved a System Usability Scale (SUS) score of 71.88.",
     ],
     featured: true,
     featuredOrder: 4,
