@@ -63,6 +63,7 @@ const Marquee = ({ items, speed }: { items: Tool[]; speed: number }) => {
   const reducedMotion = useReducedMotion();
   const offset = useMotionValue(0);
   const direction = useRef(1);
+  const paused = useRef(false);
   const { scrollY } = useScroll();
   const velocity = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 300 });
   const boost = useTransform(velocity, [-1000, 0, 1000], [-4, 0, 4], { clamp: false });
@@ -70,18 +71,31 @@ const Marquee = ({ items, speed }: { items: Tool[]; speed: number }) => {
   const x = useTransform(offset, (value) => `${((value % 50) - 50) % 50}%`);
 
   useAnimationFrame((_, delta) => {
-    if (reducedMotion) return;
+    if (reducedMotion || paused.current) return;
     const push = boost.get();
     if (push !== 0) direction.current = push < 0 ? -1 : 1;
     offset.set(offset.get() + direction.current * speed * (delta / 1000) * (1 + Math.abs(push)));
   });
 
   return (
-    <div className="overflow-hidden py-2">
+    // A mouse pauses the row, so the tool being read does not drift away. Touch keeps it moving.
+    <div
+      className="overflow-hidden py-2"
+      onPointerEnter={(event) => {
+        paused.current = event.pointerType === "mouse";
+      }}
+      onPointerLeave={() => {
+        paused.current = false;
+      }}
+    >
       <motion.ul style={{ x }} className="flex w-max">
         {Array.from({ length: 6 }, () => items).flat().map((item, index) => (
-          <li key={`${item.name}-${index}`} title={item.name} className="mr-4 grid size-20 shrink-0 place-items-center rounded-3xl border border-ink/10 bg-cream sm:size-24">
+          <li key={`${item.name}-${index}`} className="group relative mr-4 grid size-20 shrink-0 place-items-center rounded-3xl border border-ink/10 bg-cream sm:size-24">
             <Logo tool={item} />
+            {/* Sits on the tile itself, because the drifting row clips anything outside it. */}
+            <span className="absolute inset-0 grid place-items-center rounded-3xl bg-ink px-1 text-center text-xs font-bold text-cream opacity-0 transition-opacity duration-200 group-hover:opacity-100 sm:text-sm">
+              {item.name}
+            </span>
           </li>
         ))}
       </motion.ul>
